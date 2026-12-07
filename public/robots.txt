@@ -1,0 +1,13 @@
+# AVALON — robots.txt
+# ⚠️ Ajuste o domínio da linha Sitemap para o domínio de produção.
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /pedido-confirmado
+Disallow: /rastrear-pedido
+Disallow: /entrar
+Disallow: /recuperar-senha
+Disallow: /conta
+Disallow: /api/
+
+Sitemap: https://www.avalon.com.br/sitemap.xml

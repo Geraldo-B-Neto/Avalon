@@ -1,0 +1,266 @@
+/* ── Topbar (nav + utilitários) ─────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-h);
+  padding-inline: var(--gutter);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 400 12px/1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.topbar a {
+  text-decoration: none;
+}
+.topbar__menu-btn,
+.topbar__util {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.topbar__nav ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.topbar__nav a,
+.topbar__util-label {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 0.3s var(--ease);
+  padding-bottom: 2px;
+}
+.topbar__nav a:hover,
+.topbar__util:hover .topbar__util-label {
+  background-size: 100% 1px;
+}
+.topbar__utils {
+  display: flex;
+  gap: 20px;
+}
+.topbar__count {
+  margin-left: -4px;
+}
+
+@media (max-width: 899px) {
+  .topbar__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 8px var(--gutter) 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+  }
+  .topbar__nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .topbar__nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  .topbar__nav a {
+    display: block;
+    padding: 14px 0;
+    font-size: 14px;
+    background: none;
+  }
+  .topbar__util-label {
+    display: none;
+  }
+  .topbar__utils {
+    gap: 14px;
+  }
+}
+@media (min-width: 900px) {
+  .topbar__menu-btn {
+    display: none;
+  }
+}
+
+/* ── Masthead (logo assimétrico à direita) ──────────────── */
+.masthead {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px var(--gutter) 0;
+}
+.logo {
+  font: 300 clamp(36px, 10.4vw, 132px) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* ── Hero ───────────────────────────────────────────────── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 7vw var(--gutter) 0;
+}
+.hero__media {
+  width: 37vw;
+}
+.hero__text {
+  max-width: 34ch;
+  margin-top: 14px;
+  font: 400 11px/1.5 var(--font-text);
+  color: var(--ink-soft);
+}
+.hero .bracket-btn {
+  margin-top: 22px;
+}
+
+@media (min-width: 900px) {
+  /* Primeira dobra: topbar + logo + hero cabem em 100svh, com o "Comprar" visível. */
+  .hero {
+    justify-content: center;
+    min-height: calc(100svh - var(--topbar-h) - clamp(36px, 10.4vw, 132px) - 16px);
+    padding-block: 24px 48px;
+  }
+  .hero__media {
+    width: min(30vw, 46svh);
+  }
+  .hero__text {
+    margin-top: 20px;
+    font-size: 13px;
+  }
+  .hero .bracket-btn {
+    margin-top: 28px;
+  }
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer {
+  margin-top: var(--section-gap);
+}
+.footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.footer__cols {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.footer__heading {
+  font: 600 10px/1 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.footer__col ul {
+  margin-top: 8px;
+  padding-left: 1.1em;
+  font: 400 11px/1.7 var(--font-text);
+}
+.footer__col a {
+  text-decoration: none;
+}
+.footer__col a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer__social {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  transition: opacity 0.2s;
+}
+.footer__social a:hover {
+  opacity: 0.6;
+}
+.footer__logo {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-weight: 200;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+.footer__legal {
+  margin-top: 28px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.footer__legal-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 400 11px/1.4 var(--font-ui);
+  color: var(--ink-soft);
+}
+.footer__payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+.footer__payments li {
+  padding: 0.4em 0.65em;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .footer__cols {
+    flex-direction: row;
+    gap: 96px;
+  }
+  .footer__heading {
+    font-size: 11px;
+  }
+  .footer__col ul {
+    font-size: 13px;
+  }
+}
+
+/* ── Topbar compacta (páginas internas) ─────────────────── */
+.topbar__logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 300 20px/1 var(--font-display);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.topbar--compact {
+  border-bottom: 1px solid var(--line);
+}
+.topbar__nav a[aria-current='page'] {
+  background-size: 100% 1px;
+}
+@media (min-width: 900px) {
+  .topbar__logo {
+    font-size: 24px;
+  }
+}

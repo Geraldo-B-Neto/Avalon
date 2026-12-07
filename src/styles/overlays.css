@@ -1,0 +1,198 @@
+/* ── Busca ──────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(18, 18, 18, 0.3);
+}
+.search {
+  background: var(--bg);
+  padding: 12px var(--gutter) 24px;
+}
+.search__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+.search__bar input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  background: none;
+  font: 400 clamp(18px, 3vw, 28px) var(--font-ui);
+  color: var(--ink);
+  outline: none;
+}
+.search__bar button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.search__results {
+  list-style: none;
+  margin-top: 8px;
+}
+.search__results a,
+.search__empty {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font: 400 13px var(--font-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.search__empty {
+  color: var(--muted);
+}
+
+/* ── Sacola (drawer) ────────────────────────────────────── */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+.drawer.is-open {
+  pointer-events: auto;
+}
+.drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+.drawer.is-open .drawer__scrim {
+  opacity: 1;
+}
+.drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  background: var(--bg);
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease);
+  outline: none;
+}
+.drawer.is-open .drawer__panel {
+  transform: none;
+}
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-h);
+  padding-inline: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.drawer__head button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.drawer__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px 20px;
+  font: 400 14px var(--font-text);
+}
+.drawer__items {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  padding: 8px 20px;
+}
+.bag-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font: 400 12px/1.4 var(--font-ui);
+}
+.bag-item__name {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.bag-item__meta {
+  color: var(--muted);
+}
+.bag-item__qty {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+}
+.bag-item__qty button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.bag-item__qty span {
+  min-width: 20px;
+  text-align: center;
+}
+.bag-item__end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.bag-item__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.drawer__foot {
+  padding: 20px;
+  border-top: 1px solid var(--line);
+}
+.drawer__total {
+  display: flex;
+  justify-content: space-between;
+  font: 500 14px var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.drawer__hint {
+  margin-top: 6px;
+  font: 400 12px var(--font-text);
+  color: var(--muted);
+}
+.drawer__checkout {
+  width: 100%;
+  justify-content: center;
+  margin-top: 20px;
+}
+.drawer__notice {
+  margin-top: 12px;
+  font: 400 12px var(--font-text);
+  color: var(--ink-soft);
+  text-align: center;
+}
